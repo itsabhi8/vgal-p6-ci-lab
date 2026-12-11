@@ -132,3 +132,5 @@ export const dashboardQuerySchema = z
   });
 
 export const idSchema = z.uuid();
+
+export const brokenOnPurpose: number = "not a number";
