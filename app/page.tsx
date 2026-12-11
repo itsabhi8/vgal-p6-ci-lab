@@ -1,5 +1,5 @@
 // Phase 6 preview verification page. Synthetic content only.
-const RELEASE = "v2-bad-release";
+const RELEASE = "v1-stable";
 
 export default function Home() {
   return (
