@@ -125,8 +125,13 @@ export function createCrmHandlers(
     route: C,
   ) => Promise<Response>;
   // C is the route context Next.js passes as the 2nd argument ({ params }); unknown for routes without params.
+  // Required for dynamic routes (Next's route-type check rejects `IdRouteContext | undefined`), optional otherwise.
+  type RouteArgs<C> = unknown extends C ? [routeCtx?: C] : [routeCtx: C];
   function route<C = unknown>(fn: Handler<C>, { mutating = false } = {}) {
-    return async (req: Request, routeCtx?: C): Promise<Response> => {
+    return async (
+      req: Request,
+      ...[routeCtx]: RouteArgs<C>
+    ): Promise<Response> => {
       try {
         if (mutating) checkOrigin(req);
         const ctx = await resolve(req);

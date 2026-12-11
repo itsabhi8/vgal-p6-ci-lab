@@ -28,8 +28,9 @@ type Call = {
   headers?: Record<string, string>;
   id?: string;
 };
+// ctx is required (never): accepts both dynamic handlers (ctx required) and static ones (ctx optional).
 async function call(
-  handler: (req: Request, ctx?: never) => Promise<Response>,
+  handler: (req: Request, ctx: never) => Promise<Response>,
   c: Call,
 ) {
   currentUser = c.user;
